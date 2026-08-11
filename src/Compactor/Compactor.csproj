@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Compactor.Cli</RootNamespace>
+    <AssemblyName>compactor</AssemblyName>
+  </PropertyGroup>
+
+  <PropertyGroup Label="dotnet tool packaging">
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>compactor</ToolCommandName>
+    <PackageId>Compactor</PackageId>
+    <Title>Compactor</Title>
+    <Description>
+      A terminal user interface for Windows filesystem compression. Analyses a
+      folder, estimates what will compress, and drives the Windows Overlay
+      Filesystem (XPRESS4K/8K/16K, LZX) directly — no shelling out to compact.exe.
+    </Description>
+    <PackageTags>windows;compression;ntfs;wof;compact;tui;terminal;dotnet-tool</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/theolivenbaum/compactor</PackageProjectUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Link="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.10" />
+    <PackageReference Include="Terminal.Gui" Version="2.4.17" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Compactor.Core\Compactor.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Compactor.Tests" />
+  </ItemGroup>
+
+</Project>
