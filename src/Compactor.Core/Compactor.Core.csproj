@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Compactor.Core</RootNamespace>
+    <AssemblyName>Compactor.Core</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <!-- Required by the LibraryImport source generator. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The WOF P/Invokes live behind a runtime OS check, so the analyser
+         warnings about Windows-only APIs are answered by ICompactionBackend. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <PackageReference Include="System.IO.Hashing" Version="10.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Compactor.Tests" />
+  </ItemGroup>
+
+</Project>

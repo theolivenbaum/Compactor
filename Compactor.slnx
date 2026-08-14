@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Compactor.Core/Compactor.Core.csproj" />
+    <Project Path="src/Compactor.Tests/Compactor.Tests.csproj" />
+    <Project Path="src/Compactor/Compactor.csproj" />
+  </Folder>
+</Solution>
